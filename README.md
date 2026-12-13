@@ -87,7 +87,7 @@ pipx install esphome
 
 ## `secrets.yaml`
 
-Wi-Fi and OTA credentials are **not** stored in the firmware YAML. They live in `secrets.yaml` in this directory (the same directory you invoke `esphome` from). That file is gitignored.
+Wi-Fi credentials and the API/OTA encryption key are **not** stored in the firmware YAML. They live in `secrets.yaml` in this directory (the same directory you invoke `esphome` from). That file is gitignored.
 
 ```bash
 cp secrets.yaml.example secrets.yaml
@@ -99,8 +99,7 @@ Edit the keys:
 |-----|---------|
 | `wifi_ssid` | Your 2.4 GHz Wi-Fi network name |
 | `wifi_password` | That network’s password |
-| `ota_password` | Password for later over-the-air flashes. Pick one and keep it; changing it later needs a USB reflash if the device is unreachable. |
-| `api_encryption_key` | 32-byte key for the Home Assistant API (`openssl rand -base64 32`). Paste the same value into HA when you add the device. |
+| `api_encryption_key` | 32-byte key for the Home Assistant API **and** encrypted OTA (`openssl rand -base64 32`). Paste the same value into HA when you add the device. Changing it later needs a USB reflash (or `old_key:` on the next OTA). |
 
 `secrets.yaml.example` is a template only. Do not put real passwords in it.
 

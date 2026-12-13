@@ -62,7 +62,7 @@ api:
 
 ota:
   - platform: esphome
-    password: !secret ota_password
+    encryption:              # reuses api_encryption_key; USB-flash to enable
 
 wifi:
   ssid: !secret wifi_ssid
